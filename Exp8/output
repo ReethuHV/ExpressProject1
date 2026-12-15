@@ -1,0 +1,45 @@
+API 1: User Registration
+
+- Method: POST
+- URL: http://localhost:3000/auth/register
+- Body → raw → JSON
+{
+    "username": "student1",
+    "password": "12345"
+}
+
+
+Expected Response:
+{
+    "message": "User registered successfully"
+}
+
+
+API 2: User Login
+- Method: POST
+- URL: http://localhost:3000/auth/login
+- Body → raw → JSON
+{
+    "username": "student1",
+    "password": "12345"
+}
+
+
+Expected Response:
+{
+    "message": "Login successful"
+}
+
+
+If an incorrect password is entered
+For example:
+{
+    "username": "student1",
+    "password": "wrong123"
+}
+
+
+Expected Response:
+{
+    "message": "Invalid username or password"
+}
