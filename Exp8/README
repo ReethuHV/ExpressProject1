@@ -1,0 +1,8 @@
+1. Install required packages
+npm install express mongoose bcrypt
+2. Create the project structure
+├── app.js
+├── models/
+└── User.js
+└── routes/
+└── auth.js
