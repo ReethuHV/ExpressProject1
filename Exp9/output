@@ -1,0 +1,80 @@
+Database name : PassportDB 
+Collection name : users
+
+Test Case 1: Register a new user
+- Method: POST
+- URL: http://localhost:3000/register
+- Body → raw → JSON
+{
+    "username": "student1",
+    "password": "123456"
+}
+
+Expected response:
+{
+    "message": "User registered successfully"
+}
+
+Test Case 3: Login with correct credentials
+- Method: POST
+- URL: http://localhost:3000/login
+- Body → raw → JSON
+{
+    "username": "student1",
+    "password": "123456"
+}
+
+
+Expected response:
+{
+    "message": "Login successful",
+    "username": "student1"
+}
+
+Test Case 4: Login with incorrect password
+- Method: POST
+- URL: http://localhost:3000/login
+- Body → raw → JSON
+{
+    "username": "student1",
+    "password": "wrong123"
+}
+
+Test Case 5: Access protected route
+- Method: GET
+- URL: http://localhost:3000/home
+Use the same Postman session after successful login.
+
+Expected response:
+{
+    "message": "Welcome to Home Page",
+    "username": "student1"
+}
+
+
+Test Case 6: Logout
+- Method: POST
+- URL: http://localhost:3000/logout
+Expected response:
+{
+    "message": "Logout successful"
+}
+
+
+Test Case 7: Access home after logout
+- Method: GET
+- URL: http://localhost:3000/home
+Expected response:
+{
+    "message": "Unauthorized. Please login first."
+}
+
+Base URL: http://localhost:3000
+Test case	Method	Postman URL
+1. Register User	POST	http://localhost:3000/register
+2. Verify MongoDB	—	Open MongoDB Compass
+3. Login (Correct Password)	POST	http://localhost:3000/login
+4. Login (Wrong Password)	POST	http://localhost:3000/login
+5. Protected Home	GET	http://localhost:3000/home
+6. Logout	POST	http://localhost:3000/logout
+7. Home After Logout	GET	http://localhost:3000/home
