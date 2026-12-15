@@ -1,0 +1,12 @@
+Step 2: Install
+npm install express mongoose passport passport-local express-session bcrypt
+Step 3:
+NewProject/
+├── models/
+  └── User.js
+  └── Student.js
+├── middleware/
+  └── authorize.js
+├── config/
+  └── passport.js
+├── app.js
