@@ -1,0 +1,8 @@
+npm init -y
+npm install express passport passport-local express-session bcrypt mongoose
+
+Passport-Authentication/
+├── models/
+   └── User.js
+├── App.js
+
