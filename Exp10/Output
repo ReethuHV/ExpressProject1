@@ -1,0 +1,202 @@
+# TESTING USING POSTMAN
+
+ 1. Register a Normal User
+
+**Method:** POST
+
+**URL:** http://localhost:3000/register
+
+**Body → raw → JSON:**
+
+{
+    "username": "rkr",
+    "password": "student123"
+}
+
+**Expected Response:**
+
+{
+    "message": "User registered successfully"
+}
+
+ 2. Login
+
+**Method:** POST
+
+**URL:** http://localhost:3000/login
+
+**Body → raw → JSON:**
+
+{
+    "username": "rkr",
+    "password": "student123"
+}
+
+**Expected Response:**
+
+{
+    "message": "Login successful",
+    "username": "rkr",
+    "role": "user"
+}
+
+Postman should retain the session cookie after successful login.
+ 3. Test: Add a Student
+
+**Method:** POST
+
+**URL:** http://localhost:3000/students
+
+**Body → raw → JSON:**
+
+{
+    "usn": "4VV23IS001",
+    "name": "Ravi",
+    "branch": "ISE",
+    "semester": 6
+}
+
+**Expected Response for Normal User:**
+
+{
+    "message": "Access denied. Insufficient permissions"
+}
+
+A normal user cannot add student records because this operation is restricted to administrators.
+
+ 4. Test: View Students
+
+**Method:** GET
+
+**URL:** http://localhost:3000/students
+
+**Expected Response:**
+
+{
+    "message": "Student records retrieved successfully",
+    "students": [
+        {
+            "_id": "674abc123456789012345678",
+            "usn": "4VV23IS001",
+            "name": "Ravi",
+            "branch": "ISE",
+            "semester": 6
+        }
+    ]
+}
+
+5. Test the Following Routes
+
+| 1 | GET | / | Welcome message |
+| 2 | GET | /admin | 403 for user |
+| 3 | GET | /students | Access granted |
+| 4 | DELETE | /students/101 | 403 for user |
+| 5 | GET | /admin | Access granted for admin |
+| 6 | DELETE | /students/101 | Access granted for admin |
+| 7 | GET | /admin | 401 without login |
+
+6. Test Admin-Related HTTP Methods
+
+To test admin access, first register an admin user.
+
+**Method:** POST
+
+**URL:** http://localhost:3000/register
+
+**Body → raw → JSON:**
+
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+Then update the user's role in MongoDB:
+
+db.users.updateOne(
+    { username: "admin" },
+    { $set: { role: "admin" } }
+)
+
+Now log in using the admin credentials.
+
+**Method:** POST
+
+**URL:** http://localhost:3000/login
+
+**Body → raw → JSON:**
+
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+Expected response:
+
+{
+    "message": "Login successful",
+    "username": "admin",
+    "role": "admin"
+}
+
+The admin can now add, view and delete student records.
+
+7. Delete Student Records
+
+**Method:** DELETE
+
+**URL:** http://localhost:3000/students/STUDENT_ID
+
+Replace STUDENT_ID with the actual MongoDB student ID.
+
+**Expected Response:**
+
+
+{
+    "message": "Student record deleted successfully",
+    "deletedStudent": {
+        "_id": "674abc123456789012345678",
+        "usn": "4VV23IS001",
+        "name": "Ravi",
+        "branch": "ISE",
+        "semester": 6
+    }
+}
+
+8. Upload Student Records
+
+**Method:** POST
+
+**URL:** http://localhost:3000/students
+
+**Body → raw → JSON:**
+
+{
+    "usn": "4VV23IS002",
+    "name": "Priya",
+    "branch": "CSE",
+    "semester": 6
+}
+
+**Expected Response:**
+
+{
+    "message": "Student added successfully",
+    "student": {
+        "usn": "4VV23IS002",
+        "name": "Priya",
+        "branch": "CSE",
+        "semester": 6
+    }
+}
+
+9. Logout
+
+**Method:** POST
+
+**URL:** http://localhost:3000/logout
+
+**Expected Response:**
+
+{
+    "message": "Logged out successfully"
+}
