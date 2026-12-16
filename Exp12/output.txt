@@ -1,0 +1,103 @@
+# OUTPUT
+
+## 1. User Registration
+
+**Method:** POST
+
+**URL:** http://localhost:3000/register
+
+Select Body → raw → JSON.
+
+```json
+{
+    "username": "admin",
+    "password": "admin123"
+}
+```
+
+**Expected Response:**
+
+```json
+{
+    "message": "User registered successfully"
+}
+```
+
+## 2. User Login
+
+**Method:** POST
+
+**URL:** http://localhost:3000/login
+
+Body → raw → JSON.
+
+```json
+{
+    "username": "admin",
+    "password": "admin123"
+}
+```
+
+**Expected Response:**
+
+```json
+{
+    "message": "Login successful",
+    "token": "eyJhbGciOiJIUzI1NiIs..."
+}
+```
+
+Copy the generated JWT token.
+
+## 3. Access Protected Route
+
+**Method:** GET
+
+**URL:** http://localhost:3000/profile
+
+- Select Authorization.
+- Choose Bearer Token.
+- Paste the JWT token generated during login.
+
+**Expected Response:**
+
+```json
+{
+    "message": "Access granted",
+    "user": {
+        "username": "admin",
+        "iat": 1796460000,
+        "exp": 1796463600
+    }
+}
+```
+
+The `iat` and `exp` values represent token issue time and expiry time.
+
+## 4. Access Without Token
+
+**Method:** GET
+
+**URL:** http://localhost:3000/profile
+
+Do not provide any token.
+
+**Expected Response:**
+
+```json
+{
+    "message": "Access denied. Token missing."
+}
+```
+
+## 5. Access With Invalid Token
+
+Provide an incorrect token under Authorization → Bearer Token.
+
+**Expected Response:**
+
+```json
+{
+    "message": "Invalid or expired token"
+}
+```
